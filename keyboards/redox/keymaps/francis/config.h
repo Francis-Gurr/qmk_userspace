@@ -17,17 +17,5 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #pragma once
 
-/* Select hand configuration */
+// The USB cable goes in the left half.
 #define MASTER_LEFT
-// #define MASTER_RIGHT
-// #define EE_HANDS
-
-#undef RGBLIGHT_LED_COUNT
-#define RGBLIGHT_LED_COUNT 14
-#define RGBLIGHT_HUE_STEP 8
-#define RGBLIGHT_SAT_STEP 8
-#define RGBLIGHT_VAL_STEP 8
-
-#define TAPPING_TOGGLE 2      // Toggle on just 2 taps
-
-#define BOTH_SHIFTS_TURNS_ON_CAPS_WORD
