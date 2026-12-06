@@ -23,6 +23,9 @@
             packages = [
               pkgs.qmk
               pkgs.keymap-drawer
+              # Mark tri-layer keys and reorder layers before drawing.
+              pkgs.jq
+              pkgs.yq-go
             ];
             # Build against the pinned submodule, not a global ~/qmk_firmware.
             shellHook = ''

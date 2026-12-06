@@ -23,6 +23,16 @@ QMK is pinned as the `qmk_firmware` submodule. The Nix dev shell provides `qmk` 
 
 Every push also builds both in GitHub Actions, which uses the pinned submodule, and publishes them as the `latest` release.
 
+## Draw the layout
+
+`scripts/draw-layout.sh` draws every layer of each board with keymap-drawer, to `svg/redox.svg` and `svg/unicorne.svg`. It reads the board data from the pinned QMK, so it works offline.
+
+- **Grid:** two rows, with Alphabet top centre and Symbols beneath it; Numbers and Function sit left, Navigation and Mouse right. The Redox adds its gaming layers in a fourth column. The order is `grid` at the top of the script.
+- **Function layer:** reached by holding the Numbers and Navigation thumbs together (QMK's tri-layer). The drawing marks it as `FN` on the second thumb in each of those layers, and shows both thumbs held on Function.
+- **Legends:** cut to four characters in `scripts/keymap-drawer.yaml`; add any new long keycode there.
+
+Rerun it after changing a keymap and commit the SVGs with the change: Actions redraws them on every push and fails if the committed ones are stale or a keymap can't be drawn. In Hyprland, `SUPER + K` shows the plugged-in board's drawing as an overlay at the bottom of the screen, and closes it again.
+
 ## Flash
 
 Flash as your own user: NixOS's `hardware.keyboard.qmk.enable` installs the udev rules. Plug in one half by USB, run the command, then enter that half's bootloader.

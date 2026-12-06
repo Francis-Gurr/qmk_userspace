@@ -1,0 +1,121 @@
+# keymap-drawer settings for scripts/draw-layout.sh: legends of at most four characters stay readable.
+draw_config:
+  # imv's renderer ignores paint-order, so the default white halo on headings covers the letters.
+  svg_extra_style: |
+    text.label {
+        stroke: none;
+    }
+
+parse_config:
+  toggle_label: tog
+  layer_legend_map:
+    Alphabet: ABC
+    Symbols: SYM
+    Numbers: NUM
+    Navigation: NAV
+    Mouse: MOUS
+    Function: FN
+    Game1: GAM1
+    Game2: GAM2
+
+  # Setting this map replaces keymap-drawer's default, so the default's symbols are repeated first.
+  qmk_keycode_map:
+    XXXXXXX: ''
+    'NO': ''
+    MINUS: '-'
+    MINS: '-'
+    EQUAL: '='
+    EQL: '='
+    LEFT_BRACKET: '['
+    LBRC: '['
+    RIGHT_BRACKET: ']'
+    RBRC: ']'
+    BACKSLASH: '\'
+    BSLS: '\'
+    NONUS_HASH: '#'
+    NUHS: '#'
+    SEMICOLON: ';'
+    SCLN: ';'
+    QUOTE: "'"
+    QUOT: "'"
+    GRAVE: '`'
+    GRV: '`'
+    COMMA: ','
+    COMM: ','
+    DOT: '.'
+    SLASH: '/'
+    SLSH: '/'
+    TILDE: '~'
+    TILD: '~'
+    EXCLAIM: '!'
+    EXLM: '!'
+    AT: '@'
+    HASH: '#'
+    DOLLAR: '$'
+    DLR: '$'
+    PERCENT: '%'
+    PERC: '%'
+    CIRCUMFLEX: '^'
+    CIRC: '^'
+    AMPERSAND: '&'
+    AMPR: '&'
+    ASTERISK: '*'
+    ASTR: '*'
+    LEFT_PAREN: '('
+    LPRN: '('
+    RIGHT_PAREN: ')'
+    RPRN: ')'
+    UNDERSCORE: '_'
+    UNDS: '_'
+    PLUS: '+'
+    LEFT_CURLY_BRACE: '{'
+    LCBR: '{'
+    RIGHT_CURLY_BRACE: '}'
+    RCBR: '}'
+    PIPE: '|'
+    COLON: ':'
+    COLN: ':'
+    DOUBLE_QUOTE: '"'
+    DQUO: '"'
+    DQT: '"'
+    LEFT_ANGLE_BRACKET: '<'
+    LABK: '<'
+    LT: '<'
+    RIGHT_ANGLE_BRACKET: '>'
+    RABK: '>'
+    GT: '>'
+    QUESTION: '?'
+    QUES: '?'
+
+    # Mine: long names cut to four characters or fewer.
+    BACKSPACE: BSPC
+    ESCAPE: ESC
+    ENTER: ENT
+    SPACE: SPC
+    CAPS_LOCK: CAPS
+    UP: '↑'
+    DOWN: '↓'
+    LEFT: '←'
+    RIGHT: '→'
+    RGHT: '→'
+    PAGE_UP: PGUP
+    PAGE_DOWN: PGDN
+    MS_UP: 'M↑'
+    MS_DOWN: 'M↓'
+    MS_LEFT: 'M←'
+    MS_RGHT: 'M→'
+    MS_WHLU: 'W↑'
+    MS_WHLD: 'W↓'
+    MS_WHLL: 'W←'
+    MS_WHLR: 'W→'
+    MS_BTN1: LMB
+    MS_BTN2: RMB
+    MS_BTN3: MMB
+    MS_ACL0: ACL0
+    MS_ACL1: ACL1
+    MS_ACL2: ACL2
+    QK_BOOT: BOOT
+    RGB_TOGG: RGB
+    RM_TOGG: RGB
+    UG_TOGG: RGB
+    LGT_TOG: RGB

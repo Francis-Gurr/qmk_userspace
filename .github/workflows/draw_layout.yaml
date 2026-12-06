@@ -1,0 +1,29 @@
+name: Draw layout
+
+on: [push, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  draw:
+    name: 'Draw layout SVGs'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Not recursive: drawing reads QMK's board data, not its libraries.
+          submodules: true
+
+      - uses: cachix/install-nix-action@v32
+
+      - name: Draw every layer
+        run: nix develop -c scripts/draw-layout.sh
+
+      - name: Check the committed SVGs are current
+        run: |
+          if [ -n "$(git status --porcelain -- svg)" ]; then
+            git status --short -- svg
+            echo "::error::svg/ is stale: run scripts/draw-layout.sh and commit the result."
+            exit 1
+          fi
