@@ -21,6 +21,20 @@ QMK is pinned as the `qmk_firmware` submodule. The Nix dev shell provides `qmk` 
 
 Every push also builds both in GitHub Actions, which uses the pinned submodule, and publishes them as the `latest` release.
 
+## Flash
+
+Flash as your own user: NixOS's `hardware.keyboard.qmk.enable` installs the udev rules. Plug in one half by USB, run the command, then enter that half's bootloader.
+
+| Board | Command | Bootloader |
+|---|---|---|
+| Redox | `qmk flash -kb redox/rev1/base -km francis` | Press the reset button on the underside when it prints `reset your controller now`; Caterina waits about 8 s. Success ends with `bytes of flash verified`. |
+| Unicorne LP | `qmk flash -kb boardsource/unicorne -km francis` | No reset button is reachable: hold the outer top key (top-left on the left half, top-right on the right) while plugging in. udiskie mounts `RPI-RP2` and qmk copies the `.uf2` onto it. |
+
+- **Type with the left half plugged in.** Both boards treat the USB half as the left: the Redox sets `MASTER_LEFT`, and the Unicorne uses QMK's default.
+- **One half or both?** A keymap change needs only the left half, which does the key lookup. Flash both after bumping QMK or changing split or hardware settings, since the link between halves can change between versions.
+- **Redox TRRS:** connect or disconnect it only with both halves unpowered.
+- **Check a flash:** `journalctl -k` shows each bootloader session, as `2341:0037` for the Redox and `2e8a:0003` for the Unicorne.
+
 ## Update QMK
 
 ```sh
